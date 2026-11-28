@@ -50,7 +50,7 @@ def resolve_shadercross(cli_arg: str | None) -> Path:
         "To fix this, do one of the following:\n"
         "  1. Install or copy 'shadercross' into ~/.local/bin (and chmod +x ~/.local/bin/shadercross)\n"
         "  2. Pass the path explicitly: python3 compile_shaders.py /path/to/shadercross\n"
-        "  3. Download prebuilt binaries: https://github.com"
+        "  3. Download prebuilt binaries: https://github.com/libsdl-org/SDL_shadercross/actions"
     )
 
 
