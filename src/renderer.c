@@ -261,10 +261,10 @@ int r_init(void) {
 
     // graphics pipeline with alpha blending
     SDL_GPUShader *vert_shader = LoadShader(device, "vert", 0, 1, 0, 0);
+    if (!vert_shader) { SDL_Log("Failed to load vertex shader: %s", SDL_GetError()); return 1;}
     SDL_GPUShader *frag_shader = LoadShader(device, "frag", 1, 0, 0, 0);
-    if (!vert_shader || !frag_shader) {
-        return 1;
-    }
+    if (!frag_shader) { SDL_Log("Failed to load fragment shader: %s", SDL_GetError()); return 1;}
+
     SDL_GPUColorTargetDescription target_desc = {
         .format = SDL_GetGPUSwapchainTextureFormat(device, window),
         .blend_state = {
