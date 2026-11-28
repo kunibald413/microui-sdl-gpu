@@ -1,6 +1,6 @@
 # microui-sdl-gpu
 
-backend and demo for [microui](https://github.com) using the [SDL3 GPU API](https://wiki.libsdl.org/SDL3/CategoryGPU).
+backend and demo for [microui](https://github.com/rxi/microui) using the [SDL3 GPU API](https://wiki.libsdl.org/SDL3/CategoryGPU).
 
 ## Build and Run
 
