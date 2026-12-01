@@ -162,7 +162,7 @@ int r_init(void) {
     );
     if (!device) {
         SDL_Log("Failed to create GPU device: %s", SDL_GetError());
-        return 1;
+        return 0;
     }
 
     SDL_Log("GPU backend: %s", SDL_GetGPUDeviceDriver(device));
@@ -190,14 +190,14 @@ int r_init(void) {
     if (!window) {
         SDL_Log("Failed to create window: %s", SDL_GetError());
         SDL_DestroyGPUDevice(device);
-        return 1;
+        return 0;
     }
 
     if (!SDL_ClaimWindowForGPUDevice(device, window)) {
         SDL_Log("Failed to claim window: %s", SDL_GetError());
         SDL_DestroyWindow(window);
         SDL_DestroyGPUDevice(device);
-        return 1;
+        return 0;
     }
 
     if (SDL_WindowSupportsGPUSwapchainComposition(device, window, 
@@ -261,9 +261,9 @@ int r_init(void) {
 
     // graphics pipeline with alpha blending
     SDL_GPUShader *vert_shader = LoadShader(device, "vert", 0, 1, 0, 0);
-    if (!vert_shader) { SDL_Log("Failed to load vertex shader: %s", SDL_GetError()); return 1;}
+    if (!vert_shader) { SDL_Log("Failed to load vertex shader: %s", SDL_GetError()); return 0;}
     SDL_GPUShader *frag_shader = LoadShader(device, "frag", 1, 0, 0, 0);
-    if (!frag_shader) { SDL_Log("Failed to load fragment shader: %s", SDL_GetError()); return 1;}
+    if (!frag_shader) { SDL_Log("Failed to load fragment shader: %s", SDL_GetError()); return 0;}
 
     SDL_GPUColorTargetDescription target_desc = {
         .format = SDL_GetGPUSwapchainTextureFormat(device, window),
@@ -312,7 +312,7 @@ int r_init(void) {
     SDL_ReleaseGPUShader(device, frag_shader);
     if (!pipeline) {
         SDL_Log("Failed to create graphics pipeline: %s", SDL_GetError());
-        return 1;
+        return 0;
     }
 
     // buffers
@@ -323,20 +323,20 @@ int r_init(void) {
     SDL_GPUTransferBuffer *tbuffer = SDL_CreateGPUTransferBuffer(device, &tbuff_config);
     if (!tbuffer) {
         SDL_Log("Failed create transfer buffeer: %s", SDL_GetError());
-        return 1;
+        return 0;
     }
 
     SDL_GPUBufferCreateInfo vb_info = {0};
     vb_info.usage = SDL_GPU_BUFFERUSAGE_VERTEX;
     vb_info.size  = sizeof(vert_buf);
     SDL_GPUBuffer *vertex_buffer = SDL_CreateGPUBuffer(device, &vb_info);
-    if (!vertex_buffer) { SDL_Log("Failed create index buffeer: %s", SDL_GetError()); return 1; }
+    if (!vertex_buffer) { SDL_Log("Failed create index buffeer: %s", SDL_GetError()); return 0; }
     
     SDL_GPUBufferCreateInfo ib_info = {0};
     ib_info.usage = SDL_GPU_BUFFERUSAGE_INDEX;
     ib_info.size  = sizeof(index_buf);
     SDL_GPUBuffer *index_buffer = SDL_CreateGPUBuffer(device, &ib_info);
-    if (!index_buffer) { SDL_Log("Failed create index buffeer: %s", SDL_GetError()); return 1; }
+    if (!index_buffer) { SDL_Log("Failed create index buffeer: %s", SDL_GetError()); return 0; }
 
     global_window = window;
     global_device = device;
@@ -345,7 +345,7 @@ int r_init(void) {
     gpu_vert_buf = vertex_buffer;
 
 
-    return 0;
+    return 1; // ok
 }
 
 SDL_Window *r_get_window(void) {

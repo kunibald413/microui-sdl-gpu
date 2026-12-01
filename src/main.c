@@ -253,8 +253,8 @@ int main(int argc, char **argv) {
     return 1;
   }
 
-  SDL_Log("initing renderer");
-  if (r_init()) {
+  SDL_Log("initing renderer...");
+  if (!r_init()) {
     return 1;
   }
   SDL_Log("renderer inited");
