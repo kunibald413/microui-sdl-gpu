@@ -344,10 +344,14 @@ int r_init(void) {
     gpu_index_buf = index_buffer;
     gpu_vert_buf = vertex_buffer;
 
-    SDL_Log("INITED!");
 
     return 0;
 }
+
+SDL_Window *r_get_window(void) {
+    return global_window;
+}
+
 
 
 static void flush(void) {

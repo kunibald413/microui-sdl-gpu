@@ -8,7 +8,7 @@
 
 static  char logbuf[64000];
 static   int logbuf_updated = 0;
-static float bg[3] = { 90, 95, 100 };
+static float bg[3] = { 25, 99, 33 };
 
 
 static void write_log(const char *text) {
@@ -233,6 +233,16 @@ static int text_height(mu_Font font) {
   return r_get_text_height();
 }
 
+static void update_text_input(mu_Context *ctx, SDL_Window *win) {
+    bool has_focus = (ctx->focus != 0);
+    bool is_active = SDL_TextInputActive(win);
+
+    if (has_focus && !is_active) {
+        SDL_StartTextInput(win);
+    } else if (!has_focus && is_active) {
+        SDL_StopTextInput(win);
+    }
+}
 
 int main(int argc, char **argv) {
   (void)argc;
@@ -287,6 +297,9 @@ int main(int argc, char **argv) {
     /* process frame */
     process_frame(ctx);
 
+    SDL_Window *win  = r_get_window();
+    update_text_input(ctx, win);
+
     /* render */
     r_clear(mu_color(bg[0], bg[1], bg[2], 255));
     mu_Command *cmd = NULL;
@@ -299,6 +312,8 @@ int main(int argc, char **argv) {
       }
     }
     r_present();
+
+    SDL_Delay(16);
   }
 
   return 0;
